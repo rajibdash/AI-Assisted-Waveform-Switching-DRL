@@ -5,7 +5,6 @@ Author: Rajib Dash
 Description: DPWS agent class
 """
 
-
 import random
 from collections import deque
 import numpy as np
@@ -22,7 +21,7 @@ class DPWSController:
         self.t = np.zeros(num_ues, dtype=int)
         self.guard_slots_remaining = np.zeros(num_ues, dtype=int)
 
-    def step_srs(self, snr_estimates, zeta, xi):
+    def step_srs(self, sinr_estimates, zeta, xi):
         """Executed at every SRS reception (every 2 slots)."""
         guard_slots = int(np.ceil(cfg.GUARD_TIME_MS / cfg.SLOT_DURATION_MS))
         
@@ -30,7 +29,7 @@ class DPWSController:
             if self.guard_slots_remaining[i] > 0:
                 continue
                 
-            gamma = snr_estimates[i]
+            gamma = sinr_estimates[i]
             wf = self.waveforms[i]
             
             if self.t[i] < cfg.DPWS_TIMER_T:
@@ -60,7 +59,7 @@ class DPWSController:
 
 def compute_histogram_descriptors(snr_history, ta_percent):
     """Computes Equation (3) & Equation (4) state representation."""
-    snr_counts, _ = np.histogram(snr_history, bins=cfg.SNR_BINS)
+    sinr_counts, _ = np.histogram(snr_history, bins=cfg.SINR_BINS)
     ta_counts, _ = np.histogram(ta_percent, bins=cfg.TA_BINS)
     
     def R_and_D(counts, l_idx):
@@ -72,12 +71,12 @@ def compute_histogram_descriptors(snr_history, ta_percent):
         d_val = upper / (total + 1e-6)
         return r_val, d_val
 
-    r6_snr, _ = R_and_D(snr_counts, 6)
-    r5_snr, d5_snr = R_and_D(snr_counts, 5)
+    r6_sinr, _ = R_and_D(sinr_counts, 6)
+    r5_sinr, d5_sinr = R_and_D(sinr_counts, 5)
     r6_ta, _ = R_and_D(ta_counts, 6)
     r3_ta, _ = R_and_D(ta_counts, 3)
     
-    return r6_snr, r5_snr, r6_ta, r3_ta, d5_snr
+    return r6_sinr, r5_sinr, r6_ta, r3_ta, d5_sinr
 
 
 def compute_reward(prev_metrics, curr_metrics):
