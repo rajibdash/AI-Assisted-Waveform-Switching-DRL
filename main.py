@@ -177,6 +177,34 @@ def main():
     plt.savefig("throughput_comparison.png", dpi=150)
     print("\nSaved plot to throughput_comparison.png")
 
+    args = parse_args()
+
+    if args.eval_only:
+        if not os.path.exists(args.weights):
+            raise FileNotFoundError(f"Weights file not found: {args.weights}")
+        agent.load_weights(args.weights)
+        print(f"=== Loaded pre-trained weights from {args.weights} ===")
+    else:
+        print("=== Training AI-DPWS Agent ===")
+        for ep in range(cfg.NUM_TRAIN_EPISODES):
+            state = env.reset_drop()
+            ep_reward = 0.0
+            for step in range(cfg.TRAIN_STEPS_PER_EPISODE):
+                action_idx = agent.act(state, eval_mode=False)
+                dz, dx = agent.action_pairs[action_idx]
+                next_state, reward, _ = env.step(dz, dx)
+
+                agent.remember(state, action_idx, reward, next_state)
+                agent.replay()
+
+                state = next_state
+                ep_reward += reward
+            if (ep + 1) % 5 == 0 or ep == 0:
+                print(f"Episode {ep+1:02d}/{cfg.NUM_TRAIN_EPISODES} | Reward: {ep_reward:+.3f} | Epsilon: {agent.epsilon:.3f}")
+
+        agent.save_weights(args.weights)
+        print(f"Saved trained model weights to {args.weights}")
+
 def parse_args():
     parser = argparse.ArgumentParser(description="5G NR AI-DPWS Simulation")
     parser.add_argument(
