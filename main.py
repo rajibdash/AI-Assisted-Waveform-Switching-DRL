@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import config as cfg
 import argparse
 import os
-from physics_5g import compute_instantaneous_snr, compute_slot_throughput_mbps
+from 5gphysical import compute_instantaneous_sinr, compute_slot_throughput_mbps
 from dpws_agent import DPWSController, DQNAgent, compute_histogram_descriptors, compute_reward
 
 class FiveGCellEnv:
@@ -42,7 +42,7 @@ class FiveGCellEnv:
             self.dpws.guard_slots_remaining.fill(0)
 
         ue_throughputs = np.zeros(self.num_ues)
-        all_snrs = []
+        all_sinrs = []
 
         # Correlated Rayleigh fading across slots (stationary 0.4 km/h user)
         base_fading = np.random.rayleigh(scale=1.0, size=self.num_ues) ** 2
@@ -50,18 +50,18 @@ class FiveGCellEnv:
         for slot in range(cfg.TX_LENGTH_SLOTS):
             # Small temporal fading variation
             slot_fading = base_fading * np.random.lognormal(0, 0.15, size=self.num_ues)
-            snrs = compute_instantaneous_snr(self.distances, self.dpws.waveforms, slot_fading)
-            all_snrs.extend(snrs)
+            sinrs = compute_instantaneous_sinr(self.distances, self.dpws.waveforms, slot_fading)
+            all_sinrs.extend(sinrs)
 
             # Periodic SRS reception every 2 ms (2 slots)
             if fixed_waveform is None and (slot % cfg.SRS_PERIODICITY_MS == 0):
-                self.dpws.step_srs(snrs, self.zeta, self.xi)
+                self.dpws.step_srs(sinrs, self.zeta, self.xi)
 
             # Calculate slot throughput per UE
             for i in range(self.num_ues):
                 in_guard = self.dpws.guard_slots_remaining[i] > 0
                 ue_throughputs[i] += compute_slot_throughput_mbps(
-                    snrs[i], self.dpws.waveforms[i], in_guard
+                    sinrs[i], self.dpws.waveforms[i], in_guard
                 )
 
             self.dpws.decrement_guard_timers()
@@ -83,10 +83,10 @@ class FiveGCellEnv:
         metrics = np.array(metrics)
 
         # Build State Vector s[n] (Eq. 4)
-        r6_snr, r5_snr, r6_ta, r3_ta, d5_snr = compute_histogram_descriptors(all_snrs, self.ta_percent)
-        mean_snr = float(np.mean(all_snrs))
+        r6_sinr, r5_sinr, r6_ta, r3_ta, d5_sinr = compute_histogram_descriptors(all_sinrs, self.ta_percent)
+        mean_sinr = float(np.mean(all_sinrs))
         state = np.array([
-            self.zeta, self.xi, mean_snr, r6_snr, r5_snr, r6_ta, r3_ta, d5_snr
+            self.zeta, self.xi, mean_sinr, r6_sinr, r5_sinr, r6_ta, r3_ta, d5_sinr
         ], dtype=np.float32)
 
         return state, metrics
@@ -219,8 +219,6 @@ def parse_args():
         help="Skip training and evaluate using saved weights",
     )
     return parser.parse_args()
-
-
 
 if __name__ == "__main__":
     main()
