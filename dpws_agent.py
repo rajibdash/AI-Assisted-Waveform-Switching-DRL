@@ -142,6 +142,15 @@ class DQNAgent:
         for i in range(cfg.BATCH_SIZE):
             target_q[i, actions[i]] = rewards[i] + cfg.DISCOUNT_FACTOR * np.max(next_q[i])
 
+    def save_weights(self, filepath="ai_dpws_dqn.weights.h5"):
+        """Saves the trained Q-Network weights to disk."""
+        self.model.save_weights(filepath)
+
+    def load_weights(self, filepath="ai_dpws_dqn.weights.h5"):
+        """Loads pre-trained Q-Network weights and sets epsilon to minimum."""
+        self.model.load_weights(filepath)
+        self.epsilon = cfg.EPSILON_MIN    
+
         self.model.fit(states, target_q, epochs=1, verbose=0)
         if self.epsilon > cfg.EPSILON_MIN:
             self.epsilon = max(cfg.EPSILON_MIN, self.epsilon - self.epsilon_decay)
