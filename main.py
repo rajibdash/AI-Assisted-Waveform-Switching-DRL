@@ -8,6 +8,8 @@ Description: main class
 import numpy as np
 import matplotlib.pyplot as plt
 import config as cfg
+import argparse
+import os
 from physics_5g import compute_instantaneous_snr, compute_slot_throughput_mbps
 from dpws_agent import DPWSController, DQNAgent, compute_histogram_descriptors, compute_reward
 
@@ -174,6 +176,23 @@ def main():
     plt.tight_layout()
     plt.savefig("throughput_comparison.png", dpi=150)
     print("\nSaved plot to throughput_comparison.png")
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="5G NR AI-DPWS Simulation")
+    parser.add_argument(
+        "--weights",
+        type=str,
+        default="ai_dpws_dqn.weights.h5",
+        help="Path to save or load DQN model weights",
+    )
+    parser.add_argument(
+        "--eval-only",
+        action="store_true",
+        help="Skip training and evaluate using saved weights",
+    )
+    return parser.parse_args()
+
+
 
 if __name__ == "__main__":
     main()
