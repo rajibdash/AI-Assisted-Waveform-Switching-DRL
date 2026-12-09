@@ -19,8 +19,7 @@ can use two different radio waveforms as of today:
 | :--- | :--- | :--- |
 | **Best For** | Users **close** to the tower (Cell-Interior) | Users **far** from the tower (Cell-Edge) |
 | **Data Speed** | High spectral efficiency & supports MIMO | Lower peak data rate & higher error rate |
-| **Power Efficiency** | High power spikes (PAPR), forcing the phone to lower its transmit power | Smooth signal 
-(low PAPR), allowing **1.5 to 2.5 dB higher transmit power** |
+| **Power Efficiency** | High power spikes (PAPR), forcing the phone to lower its transmit power | Smooth signal (low PAPR), allowing **1.5 to 2.5 dB higher transmit power** |
 
 ### The Problem statement
 Switching between these two waveforms on the fly (**Dynamic Port and Waveform Switching**, or **DPWS**) requires 
