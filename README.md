@@ -39,8 +39,8 @@ users without slowing down the rest of the cell.
 * **Signal & Channel**: Simulates a 28 GHz mmWave Urban Macro cell with 50 users placed between 25 m and 300 m from the tower.
 * **Power Amplifier Limits**: Models real hardware distortion (Rapp PA model) and out-of-band emission limits (Maximum Power Reduction / MPR), capturing why CP-OFDM loses power near the cell edge.
 * **Smart Switching Guard (Algorithm 1)**: Every 2 ms, the tower checks the user's signal quality (SINR) using Sounding Reference Signals (SRS). To prevent rapid switching:
-  * **Threshold (ζ)**: If a `CP-OFDM` user's SNR drops below ζ, a counter starts.
-  * **Hysteresis (ξ)**: If a `DFT-S-OFDM` user's SNR rises above ζ + ξ, a counter starts.
+  * **Threshold (ζ)**: If a `CP-OFDM` user's SINR drops below ζ, a counter starts.
+  * **Hysteresis (ξ)**: If a `DFT-S-OFDM` user's SINR rises above ζ + ξ, a counter starts.
   * **Counter & Timer (C, T)**: A switch only happens if the condition holds for C checks within a window of T checks.
 
 ### Step 2: The AI Agent (Deep Q-Network)
