@@ -136,11 +136,17 @@ python main.py
 ### Citation
 
 ```bibtex
-@software{dash2024aidpws,
+@software{dash2026aidpws,
   author       = {Dash, Rajib},
   title        = {AI-Assisted Dynamic Port and Waveform Switching for Enhancing UL Coverage in 5G NR},
   year         = {2026},
-  url          = {https://github.com/rajibdash}
+  url          = {https://github.com/rajibdash/AI-Assisted-Waveform-Switching-DRL.git}
 }
 ```
+---
+
+### Disclaimer
+
+This simulation project is for internal purpose, and not claiming to be delivered as a package.
+
 
