@@ -98,17 +98,23 @@ When tested across **16 independent user layouts**, **AI-DPWS** significantly ou
 
 ---
 
-### 5. Project Structure & Quickstart
+### 5. Project repo Structure & quickstart
 
 ```text
 
 AI-DPWS-5G-NR/
-├── README.md           # Project overview and guide
-├── requirements.txt    # Python dependencies (NumPy, TensorFlow, Matplotlib)
-├── config.py           # All 5G RAN network and AI hyper parameters
-├── physics_5g.py       # 5G pathloss, non-linear PA, SINR, and throughput calculations
-├── dpws_agent.py       # DPWS switching state machine, KPI extraction, and DQN agent
-└── main.py             # Main script to train the AI, run benchmarks, and plot results
+├── .github/
+│   └── workflows/
+│       └── python-test.yml
+├── .gitignore
+├── LICENSE
+├── README.md              # Project overview and guide
+├── requirements.txt       # Python dependencies (NumPy, TensorFlow, Matplotlib)
+├── config.py              # All 5G RAN network and AI hyper parameters
+├── physics_5g.py          # 5G pathloss, non-linear PA, SINR, and throughput calculations
+├── dpws_agent.py          # DPWS switching state machine, KPI extraction, and DQN agent
+├── main.py                # Main script to train the AI, run benchmarks, and plot results
+└── test_simulation.py     # Main script to end-to-end test.
 
 ```
 
