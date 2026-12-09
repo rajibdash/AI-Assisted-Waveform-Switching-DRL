@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import config as cfg
 import argparse
 import os
-from 5gphysical import compute_instantaneous_sinr, compute_slot_throughput_mbps
+from physical_5g import compute_instantaneous_sinr, compute_slot_throughput_mbps
 from dpws_agent import DPWSController, DQNAgent, compute_histogram_descriptors, compute_reward
 
 class FiveGCellEnv:
