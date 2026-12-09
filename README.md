@@ -1,6 +1,11 @@
 ### AI-Assisted Waveform Switching using DRL algo
 AI-Assisted Dynamic Port and Waveform Switching for enhancing UL Coverage for cell-edge users in 5G/6G NR.
 
+> [!IMPORTANT]
+> This repo needs further improvement by considering
+> optimizations in agent training. 
+
+
 ### AI-Assisted Dynamic Port and Waveform Switching (AI-DPWS) for 5G NR
 
 **Author:** Rajib Dash
@@ -147,6 +152,7 @@ python main.py
 
 ### Disclaimer
 
-This simulation project is for internal purpose, and not claiming to be delivered as a package.
+> [!TIP]
+> This simulation project is for internal purpose, and not claiming to be delivered as a package.
 
 
