@@ -101,6 +101,7 @@ When tested across **16 independent user layouts**, **AI-DPWS** significantly ou
 ### 5. Project Structure & Quickstart
 
 ```text
+
 AI-DPWS-5G-NR/
 ├── README.md           # Project overview and guide
 ├── requirements.txt    # Python dependencies (NumPy, TensorFlow, Matplotlib)
@@ -108,14 +109,15 @@ AI-DPWS-5G-NR/
 ├── physics_5g.py       # 5G pathloss, non-linear PA, SNR, and throughput calculations
 ├── dpws_agent.py       # DPWS switching state machine, KPI extraction, and DQN agent
 └── main.py             # Main script to train the AI, run benchmarks, and plot results
+
 ```
 
 ### Run the Simulation
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com<your-username>/AI-DPWS-5G-NR.git
-cd AI-DPWS-5G-NR
+git clone https://github.com/rajibdash/AI-Assisted-Waveform-Switching-DRL.git
+cd AI-Assisted-Waveform-Switching-DRL
 
 # 2. Install dependencies
 pip install -r requirements.txt
