@@ -5,7 +5,6 @@ Author: Rajib Dash
 Description: new model class
 """
 
-
 import numpy as np
 import config as cfg
 
@@ -47,12 +46,12 @@ def compute_thermal_noise_dbw():
     bandwidth_hz = 12 * (cfg.SCS_KHZ * 1e3) * cfg.N_RBS
     return -204.0 + 10.0 * np.log10(bandwidth_hz) + cfg.BS_NOISE_FIGURE_DB
 
-def compute_instantaneous_snr(distances_m, waveforms, fading_power):
-    """Equation (2): Computes UL SNR for each UE."""
+def compute_instantaneous_sinr(distances_m, waveforms, fading_power):
+    """Equation (2): Computes UL SINR for each UE."""
     pl_db = compute_uma_pathloss_db(distances_m)
     n0_dbw = compute_thermal_noise_dbw()
     
-    snrs = np.zeros(len(distances_m))
+    sinrs = np.zeros(len(distances_m))
     for i, wf in enumerate(waveforms):
         # Closed-loop power control: P_tx = P0 + alpha * PL
         p_decided = cfg.P0_DBM + cfg.ALPHA_PC * pl_db[i]
@@ -67,25 +66,25 @@ def compute_instantaneous_snr(distances_m, waveforms, fading_power):
         precoding_gain_db = 2.5 if wf == "CP-OFDM" else 0.0
         rx_gain_db = 10.0 * np.log10(fading_power[i]) + precoding_gain_db
         
-        snrs[i] = p_output_dbw - pl_db[i] + rx_gain_db - n0_dbw
-    return snrs
+        sinrs[i] = p_output_dbw - pl_db[i] + rx_gain_db - n0_dbw        
+    return sinrs
 
-def compute_slot_throughput_mbps(snr_db, waveform, is_in_guard_time):
+def compute_slot_throughput_mbps(sinr_db, waveform, is_in_guard_time):
     """
-    Maps SNR to throughput via 5G NR AMC (Adaptive Modulation & Coding).
+    Maps SINR to throughput via 5G NR AMC (Adaptive Modulation & Coding).
     - UEs in guard time (RRC switching) get 0 throughput.
     - UEs below lowest MCS threshold (-6 dB) fall into outage (0 throughput).
-    - CP-OFDM has higher spectral efficiency than DFT-S-OFDM at high SNR.
+    - CP-OFDM has higher spectral efficiency than DFT-S-OFDM at high SINR.
     """
-    if is_in_guard_time or snr_db < -6.0:
+    if is_in_guard_time or sinr_db < -6.0:
         return 0.0
     
-    snr_linear = 10.0 ** (snr_db / 10.0)
+    sinr_linear = 10.0 ** (sinr_db / 10.0)
     bandwidth_mhz = (12 * cfg.SCS_KHZ * cfg.N_RBS) / 1e3
     
     # Spectral efficiency scaling (CP-OFDM supports higher MIMO/QAM efficiency)
     efficiency_factor = 0.85 if waveform == "CP-OFDM" else 0.72
     max_se = 5.5 if waveform == "CP-OFDM" else 4.2  # bits/s/Hz cap
     
-    se = np.minimum(max_se, efficiency_factor * np.log2(1.0 + snr_linear))
+    se = np.minimum(max_se, efficiency_factor * np.log2(1.0 + sinr_linear))
     return bandwidth_mhz * se
