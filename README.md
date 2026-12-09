@@ -114,7 +114,7 @@ AI-DPWS-5G-NR/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com
+git clone https://github.com<your-username>/AI-DPWS-5G-NR.git
 cd AI-DPWS-5G-NR
 
 # 2. Install dependencies
