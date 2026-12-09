@@ -5,7 +5,7 @@ AI-Assisted Dynamic Port and Waveform Switching for enhancing UL Coverage for ce
 
 **Author:** Rajib Dash
 
-A Python simulation and Deep Reinforcement Learning (DRL) project implementing **AI-Assisted Dynamic Port and Waveform Switching (AI-DPWS)** 
+A Python simulation and Deep Reinforcement Learning (DRL) project implementing <mark>**AI-Assisted Dynamic Port and Waveform Switching (AI-DPWS)**</mark>
 for enhancing uplink coverage of cell-edge users in 5G New Radio (NR) networks. It can be extended to 6G RAN as well.
 
 ---
