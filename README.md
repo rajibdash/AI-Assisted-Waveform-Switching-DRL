@@ -120,7 +120,7 @@ AI-DPWS-5G-NR/
 ├── README.md              # Project overview and guide
 ├── requirements.txt       # Python dependencies (NumPy, TensorFlow, Matplotlib)
 ├── config.py              # All 5G RAN network and AI hyper parameters
-├── physics_5g.py          # 5G pathloss, non-linear PA, SINR, and throughput calculations
+├── physical_5g.py         # 5G pathloss, non-linear PA, SINR, and throughput calculations
 ├── dpws_agent.py          # DPWS switching state machine, KPI extraction, and DQN agent
 ├── main.py                # Main script to train the AI, run benchmarks, and plot results
 └── test_simulation.py     # Main script to end-to-end test.
