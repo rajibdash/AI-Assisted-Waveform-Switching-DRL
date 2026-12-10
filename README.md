@@ -10,7 +10,7 @@ AI-Assisted Dynamic Port and Waveform Switching for enhancing UL Coverage for ce
 
 **Author:** Rajib Dash
 
-A Python simulation and Deep Reinforcement Learning (DRL) project implementing <mark>**AI-Assisted Dynamic Port and Waveform Switching (AI-DPWS)**</mark>
+A Python simulation and <mark>Deep Reinforcement Learning (DRL)</mark> project implementing <mark>**AI-Assisted Dynamic Port and Waveform Switching (AI-DPWS)**</mark>
 for enhancing uplink coverage of cell-edge users in 5G New Radio (NR) networks. It can be extended to 6G RAN as well.
 
 ---
@@ -27,20 +27,24 @@ can use two different radio waveforms as of today:
 | **Power Efficiency** | High power spikes (PAPR), forcing the phone to lower its transmit power | Smooth signal (low PAPR), allowing **1.5 to 2.5 dB higher transmit power** |
 
 ### The Problem statement
+
 Switching between these two waveforms on the fly (**Dynamic Port and Waveform Switching**, or **DPWS**) requires 
-sending a reconfiguration message (RRC) that briefly pauses the user's connection for **16.75 ms to 19 ms**. 
-If the switching rules are poorly tuned, users bounce back and forth ("ping-pong effect") and lose throughput.
+sending a reconfiguration message (via RRC) that briefly pauses the user's connection for **16.75 ms to 19 ms**. 
+If the WF switching rules are poorly tuned, users bounce back and forth ("ping-pong effect") and in the meantime 
+lose throughput.
 
 ### Current best thinking _AI Assisted Solution_ in RAN
-**AI-DPWS** uses a **Deep Q-Learning (DQN)** agent sitting in the network controller to automatically tune 
-the switching rules based on live, real-world cell statistics—boosting upload speeds for struggling cell-edge 
-users without slowing down the rest of the cell.
+
+**AI-DPWS** uses a **Deep Q-Learning (DQN)** agent which is sitting in the network controller to automatically 
+tune the waveform switching rules based on live, real-world cell statistics—boosting upload speeds for struggling 
+cell-edge users without slowing down the rest of the cell.
 
 ---
 
 ### 2. How the System Works
 
 ### Step 1: The 5G Uplink Environment
+
 * **Signal & Channel**: Simulates a 28 GHz mmWave Urban Macro cell with 50 users placed between 25 m and 300 m from the tower.
 * **Power Amplifier Limits**: Models real hardware distortion (Rapp PA model) and out-of-band emission limits (Maximum Power Reduction / MPR), capturing why CP-OFDM loses power near the cell edge.
 * **Smart Switching Guard (Algorithm 1)**: Every 2 ms, the tower checks the user's signal quality (SINR) using Sounding Reference Signals (SRS). To prevent rapid switching:
@@ -70,9 +74,9 @@ users without slowing down the rest of the cell.
 +-------------------------------------------------------------------+
 ```
 
-* **What the AI Sees (State)**: Instead of tracking every individual phone, the AI reads realistic cell-wide **histograms** (12 buckets each) of **Signal-to-Noise Ratio (SNR)** and **Timing Advance (TA)** (which measures user distance from the tower). It summarizes these charts into 8 simple ratios and averages.
-* **What the AI Does (Actions)**: At each step, the AI chooses from **9 small adjustments**—increasing, keeping, or decreasing the SNR threshold (± 1 dB) and hysteresis (± 0.5 dB).
-* **How the AI Learns (Reward)**: The AI is rewarded for improving the **lowest throughput percentiles** (`p10` through `p45`, representing the slowest cell-edge users) while also weighting the **cell average** so it never sacrifices overall network speed.
+* **What the AI looks (State)**: Instead of tracking every individual phone, the AI reads realistic cell-wide **histograms** (12 buckets each) of **Signal-to-Noise Ratio (SNR)** and **Timing Advance (TA)** (which measures user distance from the tower). It summarizes these charts into 8 simple ratios and averages.
+* **What the AI does (Actions)**: At each step, the AI chooses from **9 small adjustments**—increasing, keeping, or decreasing the SNR threshold (± 1 dB) and hysteresis (± 0.5 dB).
+* **How the AI learns (Reward)**: The AI is rewarded for improving the **lowest throughput percentiles** (`p10` through `p45`, representing the slowest cell-edge users) while also weighting the **cell average** so it never sacrifices overall network speed.
 
 ---
 
